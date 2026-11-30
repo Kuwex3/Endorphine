@@ -6,6 +6,8 @@ from PySide6.QtCore import QTimer
 
 import sys
 
+print("engine started")
+
 app_engine = QCoreApplication(sys.argv)
 
 timer = QTimer()
@@ -20,3 +22,5 @@ player.setAudioOutput(output)
 player.setSource(QUrl.fromLocalFile("song.mp3"))
 output.setVolume(1)
 player.play()
+
+app_engine.exec()

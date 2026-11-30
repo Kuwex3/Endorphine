@@ -1,16 +1,41 @@
-from engine import player, app_engine
-from window import label, app
+from PySide6.QtWidgets import QApplication
+from PySide6.QtMultimedia import QMediaPlayer
+from PySide6.QtMultimedia import QAudioOutput
+from PySide6.QtCore import QUrl
 
-import signal
+from widgets import MainWindow
 
-def shutdown(signum, frame):
-    player.stop()
-    app_engine.quit()
+app = QApplication()
 
-signal.signal(signal.SIGINT, shutdown)
+player = QMediaPlayer()
+output = QAudioOutput()
 
-label.show()
+window = MainWindow()
 
+player.setAudioOutput(output)
 
-app_engine.exec()
+player.setSource(QUrl.fromLocalFile("song.mp3"))
+output.setVolume(-100)
+player.play()
+
+window.setStyleSheet("""
+    QWidget {
+        background-color: #1e1e2e;
+        color: #cdd6f4;
+    }
+    QPushButton {
+        background-color: #313244;
+        border: none;
+        border-radius: 24px;
+        font-size: 20px;
+    }
+    QPushButton:hover {
+        background-color: #45475a;
+    }
+    QPushButton:pressed {
+        background-color: #585b70;
+    }
+""")
+
+window.show()
 app.exec()
