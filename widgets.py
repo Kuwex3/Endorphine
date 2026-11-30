@@ -6,10 +6,18 @@ class MainWindow(QWidget):
     def __init__(self):
         super().__init__()
 
-        self.label = QLabel("Endorphine")
         self.resize(400, 550)
         self.setMinimumSize(400, 550)
         self.setMaximumSize(600, 750)
+
+        self.endorphineText = QLabel("Endorphine")
+
+        self.cover = QLabel()
+        pixmap = QPixmap("./cover.png")
+        scaled = pixmap.scaled(300, 300, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
+        self.cover.setPixmap(scaled)
+
+        self.songname = QLabel("Artist - Song")
 
         self.back_button = QPushButton("⏮")
         self.play_button = QPushButton("▶")
@@ -19,16 +27,34 @@ class MainWindow(QWidget):
         self.volume_slider = QSlider(Qt.Orientation.Vertical)
         self.timeline_slider = QSlider(Qt.Orientation.Horizontal)
 
-        self.modeButton = QCheckBox("^")
+        self.mode_button = QCheckBox("^")
 
-        self.cover = QLabel()
-        pixmap = QPixmap("./cover.png")
-        scaled = pixmap.scaled(300, 300, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
-        self.cover.setPixmap(scaled)
+        headerLine = QHBoxLayout()
+        headerLine.addStretch()
+        headerLine.addWidget(self.endorphineText)
+        headerLine.addStretch()
 
-        objects = [self.label, self.back_button, self.play_button, self.pause_button, self.next_button, self.volume_slider, self.timeline_slider, self.cover, self.modeButton]
+        centerLine = QHBoxLayout()
+        centerLine.addStretch()
+        centerLine.addWidget(self.cover)
+        centerLine.addWidget(self.volume_slider)
+        centerLine.addStretch()
 
+        bottomLine = QHBoxLayout()
+        bottomLine.addStretch()
+        bottomLine.addWidget(self.back_button)
+        bottomLine.addWidget(self.play_button)
+        bottomLine.addWidget(self.pause_button)
+        bottomLine.addWidget(self.next_button)
+        bottomLine.addWidget(self.mode_button)
+        bottomLine.addStretch()
+
+        self.songname.setAlignment(Qt.AlignmentFlag.AlignHCenter)
+        
         layout = QVBoxLayout()
-        for obj in objects:
-            layout.addWidget(obj)
+        layout.addLayout(headerLine)
+        layout.addLayout(centerLine)
+        layout.addWidget(self.songname)
+        layout.addWidget(self.timeline_slider)
+        layout.addLayout(bottomLine)
         self.setLayout(layout)
